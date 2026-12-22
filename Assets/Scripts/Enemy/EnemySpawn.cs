@@ -4,6 +4,7 @@ using UnityEngine;
 public class EnemySpawn : MonoBehaviour
 {
     private GameObject _enemyPrefab;
+    private GameObject _enemyZigzagPrefab;
 
     [SerializeField]
     private float _spawnDelay = 1f;
@@ -17,6 +18,7 @@ public class EnemySpawn : MonoBehaviour
     private void Start()
     {
         _enemyPrefab = Resources.Load<GameObject>("Prefabs/Enemy");
+        _enemyZigzagPrefab = Resources.Load<GameObject>("Prefabs/ZigzagEnemy");
         StartCoroutine(SpawnRoutine());
     }
 
@@ -25,7 +27,17 @@ public class EnemySpawn : MonoBehaviour
         float x = Random.Range(_minX, _maxX);
         Vector3 spawnPos = new Vector3(x, transform.position.y, 0f);
 
-        Instantiate(_enemyPrefab, spawnPos, Quaternion.identity);
+        // 0,1값을 뱉어야하는대, 랜덤 int형 매소드는  맥스값을 안포함하고 뱉어준다.
+        int random = Random.Range(0, 2);
+        if (random == 0)
+        {
+            Instantiate(_enemyPrefab, spawnPos, Quaternion.identity);
+        }
+        else if (random == 1)
+        {
+            Instantiate(_enemyZigzagPrefab, spawnPos, Quaternion.identity);
+        }
+
     }
 
     IEnumerator SpawnRoutine()

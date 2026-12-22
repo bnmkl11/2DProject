@@ -11,10 +11,10 @@ GameObject:
   - component: {fileID: 195394919044584135}
   - component: {fileID: 3742100057963531502}
   - component: {fileID: 3427875765752822343}
-  - component: {fileID: 1110872777985402764}
   - component: {fileID: 8077867987486967303}
+  - component: {fileID: 1110872777985402764}
   - component: {fileID: 340385117343676373}
-  - component: {fileID: 2322292262862064539}
+  - component: {fileID: 7521349008026597756}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -129,20 +129,6 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.2
---- !u!114 &1110872777985402764
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3349321767600225563}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b93f8a57428ef4244aa2b89a1865e04a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _hp: 3
-  _bulletCollsionTag: PlayerBullet
 --- !u!50 &8077867987486967303
 Rigidbody2D:
   serializedVersion: 5
@@ -170,6 +156,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &1110872777985402764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3349321767600225563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b93f8a57428ef4244aa2b89a1865e04a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _hp: 3
+  _bulletCollsionTag: PlayerBullet
+  _moveType: 0
 --- !u!114 &340385117343676373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,7 +186,7 @@ MonoBehaviour:
   _fireDelay: 1.5
   _firePoint: {fileID: 2596901773158245972}
   _bulletPath: Prefabs/EnemyMissile
---- !u!114 &2322292262862064539
+--- !u!114 &7521349008026597756
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

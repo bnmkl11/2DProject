@@ -14,7 +14,7 @@ public class EnemyMove : MonoBehaviour
         CheckOutofScreen();
     }
 
-    private void Move()
+    protected virtual void Move()
     {
         transform.position += Vector3.down * _moveSpeed * Time.deltaTime;
     }

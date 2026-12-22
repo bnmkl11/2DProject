@@ -6,7 +6,7 @@ public abstract class DamageableObject : MonoBehaviour, IDamageable
     private int _hp = 3;
 
     [SerializeField]
-    private string _bulletCollsionTag;
+    protected string _bulletCollsionTag;
 
     public int Hp
     {
