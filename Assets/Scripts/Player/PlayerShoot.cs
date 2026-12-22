@@ -44,6 +44,5 @@ public class PlayerShoot : MonoBehaviour
             FireBullet();
             _timer = 0f;
         }
-
     }
 }

@@ -8,6 +8,12 @@ public class EnemySpawn : MonoBehaviour
     [SerializeField]
     private float _spawnDelay = 1f;
 
+    [SerializeField]
+    private float _minX = -8.0f;
+
+    [SerializeField]
+    private float _maxX = 8.0f;
+
     private void Start()
     {
         _enemyPrefab = Resources.Load<GameObject>("Prefabs/Enemy");
@@ -16,7 +22,10 @@ public class EnemySpawn : MonoBehaviour
 
     private void Spawn()
     {
-        Instantiate(_enemyPrefab, transform.position, Quaternion.identity);
+        float x = Random.Range(_minX, _maxX);
+        Vector3 spawnPos = new Vector3(x, transform.position.y, 0f);
+
+        Instantiate(_enemyPrefab, spawnPos, Quaternion.identity);
     }
 
     IEnumerator SpawnRoutine()

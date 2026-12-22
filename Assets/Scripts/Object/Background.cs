@@ -17,6 +17,11 @@ public class Background : MonoBehaviour
     private void Update()
     {
         transform.position += (Vector3.down * _speed * Time.deltaTime);
+
+        if (transform.position.y <= -_height)
+        {
+            transform.position += Vector3.up * _height * 2;
+        }
     }
 
 }

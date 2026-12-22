@@ -26,15 +26,6 @@ public class Bullet : MonoBehaviour
 
     private void Update()
     {
-        transform.Translate(Vector2.up * _moveSpeed * Time.deltaTime, Space.World);
-    }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Enemy"))
-        {
-            // 적에게 데미지를 입히는 기능.
-            // 총알이 사라지는 기능도 만들어야만 합니다!!!!
-        }
+        transform.position += transform.up * _moveSpeed * Time.deltaTime;
     }
 }
