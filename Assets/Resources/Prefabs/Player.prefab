@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5d2374dc3d7ac34ca757b75f1193b52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hp: 3
+  _hp: 100
   _bulletCollsionTag: EnemyBullet
 --- !u!114 &3169323040833269316
 MonoBehaviour:

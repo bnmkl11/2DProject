@@ -502,7 +502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc2b22be2422e8046b93c089c06ccea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _spawnDelay: 2
+  _spawnDelay: 20
   _minX: -8
   _maxX: 8
 --- !u!1 &619394800
@@ -603,7 +603,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4257858987679771693, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.04
+      value: -3.42
       objectReference: {fileID: 0}
     - target: {fileID: 4257858987679771693, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
       propertyPath: m_LocalPosition.z
