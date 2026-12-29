@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 3427875765752822343}
   - component: {fileID: 8077867987486967303}
   - component: {fileID: 7966814457292173232}
+  - component: {fileID: 8671814166398193054}
   m_Layer: 0
   m_Name: ZigzagEnemy
   m_TagString: Enemy
@@ -169,9 +170,31 @@ MonoBehaviour:
   _hp: 3
   _bulletCollsionTag: PlayerBullet
   _moveType: 1
-  _shootType: 4
+  _shootType: 0
   _firePoint: {fileID: 2596901773158245972}
   _bulletPath: Prefabs/EnemyMissile
+--- !u!95 &8671814166398193054
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3349321767600225563}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 0bc9a2071956e0a4a87ecbe2ada7460c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4552192939379978635
 GameObject:
   m_ObjectHideFlags: 0

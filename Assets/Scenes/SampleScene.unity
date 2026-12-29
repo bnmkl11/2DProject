@@ -502,7 +502,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc2b22be2422e8046b93c089c06ccea7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _spawnDelay: 20
+  _spawnDelay: 10
   _minX: -8
   _maxX: 8
 --- !u!1 &619394800
@@ -599,11 +599,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4257858987679771693, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.01
+      value: 1.543
       objectReference: {fileID: 0}
     - target: {fileID: 4257858987679771693, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.42
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4257858987679771693, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
       propertyPath: m_LocalPosition.z
@@ -642,8 +642,40 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5369029386499291938, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_Size.x
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369029386499291938, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_Size.y
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369029386499291938, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -5388231381074681152, guid: 779334d7163645249a3ea5d9605b8807, type: 3}
+    - target: {fileID: 5369029386499291938, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
       propertyPath: m_SortingOrder
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5369029386499291938, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090523577430601894, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090523577430601894, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 0.58
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090523577430601894, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.42
+      objectReference: {fileID: 0}
+    - target: {fileID: 8090523577430601894, guid: 6c6f511b067d190438327e6bce4e6baa, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.46
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
