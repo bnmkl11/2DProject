@@ -4,13 +4,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour, IPoolable
 {
     [SerializeField]
-    private float _moveSpeed = 10f;
-
-    [SerializeField]
-    private float _lifeTime = 3f;
-
-    [SerializeField]
-    private int _attackPoint = 1;
+    private BulletData _data;
 
     private Coroutine _coroutine;
 
@@ -18,19 +12,19 @@ public class Bullet : MonoBehaviour, IPoolable
     {
         get
         {
-            return _attackPoint;
+            return _data.AttackPoint;
         }
     }
 
     private IEnumerator LifeRoutine()
     {
-        yield return new WaitForSeconds(_lifeTime);
+        yield return new WaitForSeconds(_data.LifeTime);
         PoolManager.Instance.Despawn(gameObject);
     }
 
     private void Update()
     {
-        transform.position += transform.up * _moveSpeed * Time.deltaTime;
+        transform.position += transform.up * _data.MoveSpeed * Time.deltaTime;
     }
 
     public void OnDespawn()

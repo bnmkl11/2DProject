@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class EnemyMove : MonoBehaviour
 {
-    [SerializeField]
     private float _moveSpeed = 2f;
 
     [SerializeField]
@@ -12,6 +11,12 @@ public class EnemyMove : MonoBehaviour
     {
         Move();
         CheckOutofScreen();
+    }
+
+    // 초기화 메소드를 통해 무브 스피드를 제어가 가능.
+    public void Init(float moveSpeed)
+    {
+        _moveSpeed = moveSpeed;
     }
 
     protected virtual void Move()

@@ -168,9 +168,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b93f8a57428ef4244aa2b89a1865e04a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hp: 3
   _bulletCollsionTag: PlayerBullet
-  _moveType: 0
+  _data: {fileID: 11400000, guid: 5ad119c47a37ec749bdabca83915847f, type: 2}
+  _firePoint: {fileID: 2596901773158245972}
+  _bulletPath: Prefabs/EnemyMissile
 --- !u!114 &340385117343676373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -183,7 +184,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e5b5a7435fc9414199e3390ec7d4664, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _fireDelay: 1.5
   _firePoint: {fileID: 2596901773158245972}
   _bulletPath: Prefabs/EnemyMissile
 --- !u!114 &7521349008026597756
@@ -198,7 +198,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b49dfc75e550004f9fac05f002ed018, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _moveSpeed: 2
   _destoryY: -8
 --- !u!1 &4552192939379978635
 GameObject:

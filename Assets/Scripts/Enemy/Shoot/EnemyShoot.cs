@@ -8,24 +8,23 @@ public class EnemyShoot : MonoBehaviour
     // 언더바 다음 변수명은 소문자로 시작하고 다음 단어는 대문자로 구별해서 쓴다.
 
     // 공격 주기.
-    [SerializeField]
     private float _fireDelay = 1f;
 
     // 미사일이 나가는 위치의 트랜스폼.
     [SerializeField]
     protected Transform _firePoint;
 
-    [SerializeField]
     private string _bulletPath;
 
     // 공격 주기를 위한 타이머 변수.
     private float _timer = 0f;
 
     // 초기화 매소드.
-    public void Init(Transform firePoint, string bulletPath)
+    public void Init(Transform firePoint, string bulletPath, float fireDelay)
     {
         _firePoint = firePoint;
         _bulletPath = bulletPath;
+        _fireDelay = fireDelay;
     }
 
     // 메소드 명은 무조건 대문자로 시작을 할것이며 단어의 구별은 대문자로 한다.

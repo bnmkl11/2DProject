@@ -22,10 +22,7 @@ public enum ShootType
 public class Enemy : DamageableObject
 {
     [SerializeField]
-    private MoveType _moveType;
-
-    [SerializeField]
-    private ShootType _shootType;
+    private EnemyData _data;
 
     // 미사일이 나가는 위치의 트랜스폼.
     [SerializeField]
@@ -37,6 +34,7 @@ public class Enemy : DamageableObject
     private void Awake()
     {
         _bulletCollsionTag = "PlayerBullet";
+        _hp = _data.Hp;
         InitMove();
         InitShoot();
     }
@@ -48,30 +46,33 @@ public class Enemy : DamageableObject
         if (shootComponent != null)
             return;
 
-        switch (_shootType)
+        foreach(ShootType type in _data.ShootType)
         {
-            case ShootType.Straight:
-                shootComponent = gameObject.AddComponent<EnemyShoot>();
-                break;
-            case ShootType.Aim:
-                shootComponent = gameObject.AddComponent<EnemyAimShoot>();
-                break;
-            case ShootType.Circle:
-                shootComponent = gameObject.AddComponent<EnemyCircleShoot>();
-                break;
-            case ShootType.Fan:
-                shootComponent = gameObject.AddComponent<EnemyFanShoot>();
-                break;
-            case ShootType.Spiral:
-                shootComponent = gameObject.AddComponent<EnemySpiralShoot>();
-                break;
-            
+            switch (type)
+            {
+                case ShootType.Straight:
+                    shootComponent = gameObject.AddComponent<EnemyShoot>();
+                    break;
+                case ShootType.Aim:
+                    shootComponent = gameObject.AddComponent<EnemyAimShoot>();
+                    break;
+                case ShootType.Circle:
+                    shootComponent = gameObject.AddComponent<EnemyCircleShoot>();
+                    break;
+                case ShootType.Fan:
+                    shootComponent = gameObject.AddComponent<EnemyFanShoot>();
+                    break;
+                case ShootType.Spiral:
+                    shootComponent = gameObject.AddComponent<EnemySpiralShoot>();
+                    break;
+
+            }
         }
 
         if (shootComponent == null)
             return;
 
-        shootComponent.Init(_firePoint, _bulletPath);
+        shootComponent.Init(_firePoint, _bulletPath, _data.FireDelay);
     }
 
     // 움직임관련 초기화해주는 메소드.
@@ -84,20 +85,22 @@ public class Enemy : DamageableObject
             return;
 
         // Awake에는 타입에 따라 컴포넌트를 추가하거나, 아니면 데이터에 따라 셋팅을 한다.
-        switch (_moveType)
+        switch (_data.MoveType)
         {
             case MoveType.Straight:
-                gameObject.AddComponent<EnemyMove>();
+                moveComponent = gameObject.AddComponent<EnemyMove>();
                 break;
             case MoveType.Zigzag:
-                gameObject.AddComponent<EnemyZigzagMove>();
+                moveComponent = gameObject.AddComponent<EnemyZigzagMove>();
                 break;
             case MoveType.Stop:
-                gameObject.AddComponent<EnemyStopMove>();
+                moveComponent = gameObject.AddComponent<EnemyStopMove>();
                 break;
             default:
                 break;
         }
+
+        moveComponent.Init(_data.MoveSpeed);
     }
 
 }

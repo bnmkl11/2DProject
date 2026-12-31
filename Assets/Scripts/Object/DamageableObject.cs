@@ -2,8 +2,7 @@ using UnityEngine;
 
 public abstract class DamageableObject : MonoBehaviour, IDamageable
 {
-    [SerializeField]
-    private int _hp = 3;
+    protected int _hp = 3;
 
     [SerializeField]
     protected string _bulletCollsionTag;

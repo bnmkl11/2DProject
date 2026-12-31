@@ -167,10 +167,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b93f8a57428ef4244aa2b89a1865e04a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _hp: 3
   _bulletCollsionTag: PlayerBullet
-  _moveType: 1
-  _shootType: 0
+  _data: {fileID: 11400000, guid: 7a113b90e297a3f4d925d74bdbf5db82, type: 2}
   _firePoint: {fileID: 2596901773158245972}
   _bulletPath: Prefabs/EnemyMissile
 --- !u!95 &8671814166398193054
