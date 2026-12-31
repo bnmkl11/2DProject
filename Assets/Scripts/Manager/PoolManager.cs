@@ -2,24 +2,61 @@ using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor;
 
 public class PoolManager : Singleton<PoolManager>
 {
     // Key : 프리팹 경로, Vqlue: 지금 풀에 있는 오브젝트들을 담아놓은 풀리스트.
     // 빌려주면, 풀리스트에서 빼고, 반납하면 풀리스트에 집어넣을겁니다.
+    // 도서관 : 책장.
     Dictionary<string, List<GameObject>> _pool = new();
 
-    // 요 풀은 불릿 전용 풀 리스트입니다. 안좋은 예시. 쓰지말기
-    //private List<GameObject> _listBullet = new();
-    //private List<GameObject> _listEnemy = new();
-    //private List<GameObject> _listEnemyBullet = new();
-    //private List<GameObject> _listEffect = new();
-    //private List<GameObject> _listBoss = new();
+    // (책장에 있는 책의 리스트.) -> (손님들이 대여해간 책의 리스트.)
+    // _pool -> _active.
+
+    // 책을 대여해간 사람들의 풀을 또 적을거에요.
+    // 풀에서 꺼내서 활성화된 오브젝트들을 관리하는 풀을 또 따로 하나 만든다.
+    Dictionary<string, List<GameObject>> _active = new();
+
+    // AllDespawn 
+    // 구현방법 : _pool에서 오브젝트들을 꺼내온다. -> _active에 집어넣는다.
+    // Spawn() -> _pool에서 오브젝트를 꺼내오는 메소드.
+    // _active 요 오브젝트들을 하나씩 전부 돌며 _pool에 전부다 집어넣을겁니다.
 
     public void AllDespawn(string path)
     {
         // TODO :: 12.29 과제.
         // 현재 활성화된 오브젝트들을 전부 다 풀리스트에 집어넣는 기능.
+
+        // 활성화된 풀에서 path 키값을 가진 풀을 가져오지 못한 경우.
+        if (_active.TryGetValue(path, out var list) == false)
+            return;
+
+        // 리스트. -> 배열형식.
+        // i = 0
+        // 인덱스 =   0     1   2   3  4 
+        //           null   5   7   8  9
+
+        // 인덱스 =   0   1   2   3 
+        //            5   7   8   9
+
+        // i = 1    0  1  2  3 
+        //          5  7  8  9
+
+        // 앞에서 부터 돌면 위험함.
+        // 뒤에 있던 것이 앞으로 한칸씩 땡겨지게 되면서 i 의 연산이 꼬이게 됩니다.
+        // 활성화된 오브젝트의 리스트.
+        for (int i = list.Count - 1; i >= 0; i--)
+        {
+            GameObject go = list[i];
+            if (go == null)
+            {
+                list.RemoveAt(i);
+                continue;
+            }
+
+            Despawn(go);
+        }
     }
 
     // 빌려주는 기능을 가진 스폰만들기!
@@ -61,6 +98,16 @@ public class PoolManager : Singleton<PoolManager>
         resultObject.transform.position = position;
         resultObject.transform.rotation = rotaiton;
         resultObject.SetActive(true);
+
+        // 오브젝트를 풀에서 꺼내왔고, 이제 여기에서 활성화된 오브젝트를 _active 풀에 집어넣습니다.
+        if (_active.ContainsKey(path) == false)
+        {
+            _active.Add(path, new List<GameObject>());
+        }
+
+        // 활성화 풀에 활성화된 오브젝트를 집어넣어준다.
+        List<GameObject> activeList = _active[path];
+        activeList.Add(resultObject);
 
         var poolable = resultObject.GetComponent<IPoolable>();
         if (poolable == null)
@@ -106,6 +153,21 @@ public class PoolManager : Singleton<PoolManager>
         poolable.OnDespawn();
         obj.SetActive(false);
 
+        // 활성화된 오브젝트를 비활성화된 풀에다가 집어넣기 때문에.
+        // 활성화된 풀에서 꺼내야 합니다.
+        // 도서관 비유하자면 대여한 손님 리스트에서 반납을 했으므로 대여 리스트에서 빼야만 합니다.
+        if (_active.TryGetValue(obj.name, out var list))
+        {
+            // 활성화된 오브젝트들을 담는 풀 리스트.
+            list.Remove(obj);
+        }
+
+        // 풀매니저의 자식으로 다시 오브젝트를 되돌림.
+        // PoolManager
+        //  ㄴ obj
+        obj.transform.SetParent(transform);
+
+        // 비활성된 (= 책장) 풀에 다시 집어넣습니다.
         poolList.Add(obj);
     }
 

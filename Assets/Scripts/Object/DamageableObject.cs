@@ -41,7 +41,7 @@ public abstract class DamageableObject : MonoBehaviour, IDamageable
                 return;
 
             TakeDamage(bullet.AttackPoint);
-            Destroy(collision.gameObject);
+            PoolManager.Instance.Despawn(collision.gameObject);
         }
     }
 }

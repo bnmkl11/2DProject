@@ -44,8 +44,7 @@ public class GameManager : Singleton<GameManager>
     {
         if (Input.GetKeyDown(KeyCode.K))
         {
-            LoadSceneAdditive(SceneType.Test);
-            //StartCoroutine(LoadSceneAsync(SceneType.Test));
+            PoolManager.Instance.AllDespawn("Prefabs/EnemyMissile");
         }
     }
 
